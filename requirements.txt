@@ -34,16 +34,16 @@ python-dotenv
 pydantic
 
 # LLM Tools
-lxml
+
 requests 
-# playwright
-# beautifulsoup4 
 youtube-search 
 langchain-tavily 
-langchain-experimental
+langchain-experimental 
+mss 
+pillow 
+pyautogui
+pymupdf 
+pywinauto
+langchain-google-community[gmail] 
 
-# Document Processing
-pymupdf
-
-# Gmail Configuration
-langchain-google-community[gmail]
+# playwright
