@@ -1,0 +1,49 @@
+# Speech-to-text and voice activity detection
+realtimestt[faster-whisper,silero-onnx-cpu]
+
+# Wake-word detection
+livekit-wakeword[listener]
+
+# Text-to-speech and audio playback
+edge-tts
+sounddevice
+miniaudio
+
+# LangChain Core
+langchain
+langchain-core
+langchain-classic
+langchain-community
+
+# Text Splitting
+langchain-text-splitters
+
+# LLM Providers
+langchain-groq
+langchain-google-genai
+
+# Vector Databases
+faiss-cpu
+langchain-postgres
+asyncpg
+
+# Environment Variables
+python-dotenv
+
+# Data Validation
+pydantic
+
+# LLM Tools
+lxml
+requests 
+# playwright
+# beautifulsoup4 
+youtube-search 
+langchain-tavily 
+langchain-experimental
+
+# Document Processing
+pymupdf
+
+# Gmail Configuration
+langchain-google-community[gmail]
