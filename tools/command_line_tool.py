@@ -5,7 +5,7 @@ shell = ShellTool()
 
 
 @tool
-def execute_shell_command(command: str) -> str:
+def command_line_tool(command: str) -> str:
     """Run a Windows shell command (CMD/PowerShell) to launch apps, find/creating files, or manage local state.
 
     Args:
