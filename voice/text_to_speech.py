@@ -4,13 +4,15 @@ import miniaudio
 import numpy as np
 import sounddevice as sd
 
+# from greeting import get_greeting
+
 
 async def speak(
     text: str,
     voice: str = "en-US-JennyNeural",  # Closest to Alexa's US tone
-    rate: str = "+5%",  # Slightly brisk assistant pacing
-    pitch: str = "-2Hz",  # Slightly warmer/calmer pitch
-    gain: float = 2.0,  # 1.0 = normal, 1.5–2.2 = louder
+    rate: str = "+3%",  # Slightly brisk assistant pacing
+    pitch: str = "-1Hz",  # Slightly warmer/calmer pitch
+    gain: float = 2.2,  # 1.0 = normal, 1.5–2.2 = louder
 ):
     if text == "":
         return await speak("Boss, No Audio Detected!")
@@ -37,7 +39,3 @@ async def speak(
 
     sd.play(samples, samplerate=decoded.sample_rate)
     sd.wait()
-
-
-if __name__ == "__main__":
-    asyncio.run(speak(""))

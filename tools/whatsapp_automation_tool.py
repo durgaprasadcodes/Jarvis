@@ -1,49 +1,46 @@
+import os
 import time
 import pyautogui
-import os
-from pathlib import Path
 from langchain_core.tools import tool
 
 
-# @tool(description="use this tool to send messages through whatsapp")
-def whatsapp_tool(
-    pdf: Path = "", recipient: str = "", message: str = "", number: int = 1
-):
+@tool(description="use this tool to send messages through whatsapp")
+def whatsapp_tool(recipient: str, message: str = "", number: int = 1):
+
+    if not recipient:
+        return "Recipient is required."
+
+    if not message:
+        return "Please provide a message or doc."
 
     try:
+        # Open WhatsApp
         os.startfile("whatsapp:")
-        while True:
+        time.sleep(5)
 
-            windows = pyautogui.getWindowsWithTitle("WhatsApp")
+        pyautogui.hotkey("ctrl", "f")
+        time.sleep(0.5)
 
-            if windows:
-                windows[0].activate()
-                print("WhatsApp is ready!")
-                break
+        pyautogui.hotkey("ctrl", "a")
+        pyautogui.press("backspace")
 
-            time.sleep(0.5)
+        pyautogui.write(recipient, interval=0.1)
+        time.sleep(0.05)
+
+        pyautogui.press("enter")
+        time.sleep(0.5)
+
+        # Send message
+        if message:
+            for _ in range(number):
+                pyautogui.write(message, interval=0.1)
+                pyautogui.press("enter")
+
+        time.sleep(1)
+
+        os.system("taskkill /f /t /im WhatsApp*")
+
+        return f"Message action completed for {recipient}."
 
     except Exception as e:
-        return e.args[1]
-
-    pyautogui.hotkey("ctrl", "f")
-    time.sleep(0.3)
-
-    pyautogui.hotkey("ctrl", "a")
-    pyautogui.press("backspace")
-
-    pyautogui.write(recipient, interval=0.1)
-    time.sleep(0.05)
-
-    pyautogui.press("enter")
-    time.sleep(0.5)
-
-    for i in range(number):
-        pyautogui.write(message, interval=0.1)
-        pyautogui.press("enter")
-
-    return f"Successfully message sent to {recipient} through Whatsapp"
-
-
-res = whatsapp_tool(recipient="titan", message="HI From Jarvis")
-print(res)
+        return f"WhatsApp automation failed: {str(e)}"
